@@ -23,7 +23,7 @@
   const t=ui();document.documentElement.lang=l;document.title=t[50];select.value=l;select.setAttribute("aria-label",t[33]);
   for(const [i,s] of Object.entries(simple))q(s).textContent=t[i];
   const em=document.createElement("em");em.textContent=t[6];q("h1").replaceChildren(t[5]+" ",em);
-  g("search").placeholder=t[14];g("filters").setAttribute("aria-label",t[15]);g("details").setCustomValidity("");
+  const projectLabels={"en":["Open guide (Haitian Creole / English)","Open PASILLOS"],"es":["Abrir guía (criollo haitiano / inglés)","Abrir PASILLOS"],"ht":["Louvri gid la (kreyòl ayisyen / anglè)","Louvri PASILLOS"],"fr":["Ouvrir le guide (créole haïtien / anglais)","Ouvrir PASILLOS"],"pt":["Abrir guia (crioulo haitiano / inglês)","Abrir PASILLOS"]}[l];q('[data-project="guide"]').textContent=projectLabels[0];q('[data-project="pasillos"]').textContent=projectLabels[1];g("search").placeholder=t[14];g("filters").setAttribute("aria-label",t[15]);g("details").setCustomValidity("");
   cards.forEach((c,i)=>{const og=originals[i], item=dict[l].cards?.[i]??[og.title,og.desc];c.querySelector("h3").textContent=item[0];c.querySelector("p").textContent=item[1];c.querySelector("small").textContent=t[dict.en.ui.indexOf(og.category)]+" · "+t[(i===8||i===9)?41:40];});
   g("filters").replaceChildren();
   for(let i=0;i<6;i++){const b=document.createElement("button");b.type="button";b.textContent=t[34+i];b.setAttribute("aria-pressed",String(topic===i));b.onclick=()=>{topic=i;[...g("filters").children].forEach((x,j)=>x.setAttribute("aria-pressed",String(j===i)));render();};g("filters").append(b);}
